@@ -1,0 +1,44 @@
+
+services:
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+
+    container_name: node-backend
+
+    ports:
+      - "3000:3000"
+
+    volumes:
+      - ./backend:/app
+      - backend_modules:/app/node_modules
+
+    environment:
+      - PORT=3000
+
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+
+    container_name: vue-frontend
+
+    ports:
+      - "5173:5173"
+
+    volumes:
+      - ./frontend:/app
+      - frontend_modules:/app/node_modules
+
+    depends_on:
+      - backend
+
+    restart: unless-stopped
+
+volumes:
+  backend_modules:
+  frontend_modules:
