@@ -1,8 +1,8 @@
-const express = require('express');
+const express = require("express");
 const router = express.Router();
 
-const userRouter = require('./user.routes');
+const userRouter = require("./user.routes");
 
-router.use('/user', userRouter);
+router.use("/users", userRouter);
 
-module.export = router;
+module.exports = router;
