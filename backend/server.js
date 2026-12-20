@@ -17,7 +17,7 @@ const pool = new Pool({
     connectionString: process.env.DATABASE_URL
 });
 
-// Redis connection
+// Redis connection =? {}
 const redisClient = createClient({
     url: process.env.REDIS_URL
 });
